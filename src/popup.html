@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safe X Deleter</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <div>
+          <p class="eyebrow">Local only</p>
+          <h1>Safe X Deleter</h1>
+        </div>
+        <span class="status-dot" id="pageStatusDot" aria-hidden="true"></span>
+      </section>
+
+      <section class="panel">
+        <label class="file-picker">
+          <span>选择 X archive 文件</span>
+          <input id="archiveFile" type="file" accept=".js,.json,application/json">
+        </label>
+        <p class="hint">推荐使用 <strong>tweets.js</strong>；<strong>tweet-headers.js</strong> 可用，但无法区分 repost。</p>
+      </section>
+
+      <section class="panel" id="summaryPanel" hidden>
+        <div class="stats">
+          <div>
+            <span class="stat" id="queuedCount">0</span>
+            <span class="label">queued</span>
+          </div>
+          <div>
+            <span class="stat" id="postCount">0</span>
+            <span class="label">posts</span>
+          </div>
+          <div>
+            <span class="stat" id="replyCount">0</span>
+            <span class="label">replies</span>
+          </div>
+        </div>
+        <p class="warning" id="archiveWarning" hidden></p>
+      </section>
+
+      <section class="panel">
+        <label class="confirm-row">
+          <input id="confirmSafety" type="checkbox">
+          <span>我确认这些内容会被永久删除，且已备份 archive。</span>
+        </label>
+        <div class="actions">
+          <button id="startButton" class="danger" type="button" disabled>开始删除</button>
+          <button id="stopButton" type="button" disabled>停止</button>
+        </div>
+      </section>
+
+      <section class="panel progress-panel">
+        <div class="progress-top">
+          <span id="runState">等待文件</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <progress id="progressBar" value="0" max="1"></progress>
+        <p class="hint" id="lastError" hidden></p>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
